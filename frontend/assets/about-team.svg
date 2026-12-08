@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="640" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4F0FF"/>
+      <stop offset="100%" stop-color="#DCE6F8"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1769E0"/>
+      <stop offset="100%" stop-color="#0F2D59"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="520" fill="url(#wall)"/>
+  <!-- Smart home panel on wall -->
+  <rect x="405" y="75" width="165" height="225" rx="18" fill="#FFFFFF" stroke="#C5D5EC" stroke-width="3"/>
+  <rect x="427" y="102" width="121" height="62" rx="10" fill="#EDF4FF"/>
+  <circle cx="452" cy="133" r="13" fill="#18A058"/>
+  <path d="M446 133L450 137L458 128" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="476" y="123" width="56" height="8" rx="4" fill="#1769E0"/>
+  <rect x="476" y="138" width="40" height="6" rx="3" fill="#7D8DA6"/>
+  <rect x="427" y="182" width="54" height="44" rx="8" fill="#F4F8FF" stroke="#DCE6F5"/>
+  <rect x="494" y="182" width="54" height="44" rx="8" fill="#F4F8FF" stroke="#DCE6F5"/>
+  <rect x="427" y="238" width="121" height="36" rx="8" fill="#101828"/>
+  <circle cx="448" cy="256" r="5" fill="#22C55E"/>
+  <rect x="462" y="253" width="66" height="6" rx="3" fill="#94A3B8"/>
+
+  <!-- Person 1 (left) -->
+  <path d="M62 520C62 372 108 302 195 302C282 302 328 372 328 520H62Z" fill="url(#navy)"/>
+  <circle cx="195" cy="204" r="64" fill="#D59A6C"/>
+  <path d="M130 198C130 148 160 124 195 124C230 124 260 148 260 198C240 180 218 175 195 175C172 175 150 180 130 198Z" fill="#15243A"/>
+  <circle cx="176" cy="204" r="5" fill="#15243A"/>
+  <circle cx="214" cy="204" r="5" fill="#15243A"/>
+  <path d="M178 230C188 240 202 240 212 230" stroke="#7A4324" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Person 2 (right/center) -->
+  <path d="M235 520C235 388 278 320 356 320C434 320 476 388 476 520H235Z" fill="#1E3A6D"/>
+  <circle cx="356" cy="226" r="58" fill="#E3AD82"/>
+  <path d="M296 218C296 168 326 146 356 146C386 146 416 168 416 218C398 202 378 197 356 197C334 197 314 202 296 218Z" fill="#222F45"/>
+  <circle cx="339" cy="226" r="4.5" fill="#15243A"/>
+  <circle cx="373" cy="226" r="4.5" fill="#15243A"/>
+  <path d="M342 249C351 258 363 258 371 249" stroke="#7A4324" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Diagnostic clipboard -->
+  <rect x="310" y="368" width="96" height="122" rx="12" fill="#FFFFFF" stroke="#CBD8EC" stroke-width="3"/>
+  <rect x="332" y="392" width="52" height="8" rx="4" fill="#1769E0"/>
+  <rect x="326" y="414" width="64" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="326" y="430" width="54" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="326" y="446" width="60" height="6" rx="3" fill="#18A058"/>
+</svg>

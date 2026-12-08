@@ -1,0 +1,5 @@
+data/
+backend-java/target/
+backend-node/node_modules/
+.env
+*.log
