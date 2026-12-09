@@ -31,6 +31,7 @@ const DEFAULT_SERVICES = [
   { name: "Painting", icon: "🎨", price: "₹499", basePrice: 499, description: "Interior painting, waterproofing, touch-ups and wall care." },
   { name: "Appliance Repair", icon: "🛠", price: "₹349", basePrice: 349, description: "Repair support for refrigerators, washing machines & microwaves." }
 ];
+const passwordResetCodes = new Map();
 
 function formatUser(user) {
   return {
@@ -157,6 +158,33 @@ async function start() {
     req.session.userId = user.id;
     req.session.userRole = user.role;
     res.json(formatUser(user));
+  });
+
+  app.post("/api/auth/forgot-password", (req, res) => {
+    const email = String(req.body?.email || "").trim().toLowerCase();
+    const user = queryOne("SELECT id, email FROM users WHERE lower(email) = ?", [email]);
+    if (user) {
+      const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, "0");
+      passwordResetCodes.set(email, { code, expiresAt: Date.now() + 15 * 60 * 1000 });
+      console.info(`[password reset] One-time code for ${email}: ${code} (expires in 15 minutes)`);
+    }
+    res.json({ message: "If an account exists for that email, a reset code has been created. Check the backend window." });
+  });
+
+  app.post("/api/auth/reset-password", (req, res) => {
+    const email = String(req.body?.email || "").trim().toLowerCase();
+    const code = String(req.body?.code || "").trim();
+    const password = String(req.body?.password || "");
+    const reset = passwordResetCodes.get(email);
+    if (password.length < 6 || !reset || reset.expiresAt < Date.now() || reset.code !== code) {
+      if (reset && reset.expiresAt < Date.now()) passwordResetCodes.delete(email);
+      return res.status(400).json({ message: "Reset code is invalid or expired. Request a new code." });
+    }
+    const user = queryOne("SELECT id FROM users WHERE lower(email) = ?", [email]);
+    if (!user) return res.status(400).json({ message: "Reset code is invalid or expired. Request a new code." });
+    runUpdate("UPDATE users SET passwordHash = ? WHERE id = ?", [bcrypt.hashSync(password, 10), user.id]);
+    passwordResetCodes.delete(email);
+    res.json({ message: "Password updated. You can sign in with your new password." });
   });
 
   app.post("/api/auth/logout", (req, res) => {

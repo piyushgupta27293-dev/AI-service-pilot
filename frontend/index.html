@@ -398,20 +398,20 @@
               <button type="button" class="admin-refresh" id="adminRefresh">↻ Refresh</button>
             </div>
 
-            <div class="admin-booking-list" id="adminBookings"></div>
+
 
             <div class="admin-completed-history">
-              <div class="completed-heading">
-                <div>
-                  <span class="eyebrow">Completed Log</span>
-                  <h3>Recently Completed Bookings</h3>
-                </div>
-                <span id="adminCompletedCount">0 bookings</span>
+              <div class="            <div class=" admin-booking-list" id="adminBookings"></div>completed-heading">
+              <div>
+                <span class="eyebrow">Completed Log</span>
+                <h3>Recently Completed Bookings</h3>
               </div>
-              <div class="completed-list" id="adminCompletedBookings"></div>
+              <span id="adminCompletedCount">0 bookings</span>
             </div>
+            <div class="completed-list" id="adminCompletedBookings"></div>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -439,8 +439,41 @@
             </div>
           </label>
           <button type="submit" class="button button-primary full-button">Sign in <span>→</span></button>
+          <p><a href="#forgot-password">Forgot password?</a></p>
           <p>New to ServicePilot AI? <a href="#signup">Create an account</a></p>
         </form>
+      </div>
+    </section>
+
+    <!-- PASSWORD RESET PAGE -->
+    <section id="forgot-password" class="page">
+      <div class="auth-layout">
+        <div class="auth-panel">
+          <span class="eyebrow" style="color:#9fc4ff">Account Recovery</span>
+          <h2>Get back to your account.</h2>
+          <p>Request a one-time reset code, then choose a new password.</p>
+        </div>
+        <div class="auth-card">
+          <form id="forgotPasswordForm">
+            <span class="eyebrow">Password reset</span>
+            <h2>Reset password</h2>
+            <label>Email address
+              <input id="resetEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+            </label>
+            <button type="submit" class="button button-primary full-button">Request reset code</button>
+          </form>
+          <form id="resetPasswordForm" hidden>
+            <p id="resetCodeNotice">For this local setup, check the backend window for your one-time code.</p>
+            <label>One-time code
+              <input id="resetCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit code" autocomplete="one-time-code">
+            </label>
+            <label>New password (6+ characters)
+              <input id="resetNewPassword" type="password" minlength="6" required placeholder="Create a new password" autocomplete="new-password">
+            </label>
+            <button type="submit" class="button button-primary full-button">Save new password</button>
+            <p><a href="#login">Back to sign in</a></p>
+          </form>
+        </div>
       </div>
     </section>
 

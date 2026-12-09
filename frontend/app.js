@@ -185,6 +185,9 @@ function hideOfflineBanner() {
 
 function localFallbackApi(path, options = {}) {
   showOfflineBanner();
+  if (path === "/auth/forgot-password" || path === "/auth/reset-password") {
+    throw new Error("Password reset needs the backend. Start start-windows-local.bat, start-node.bat, or start-java.bat first.");
+  }
   const method = (options.method || "GET").toUpperCase();
   const body = options.body ? JSON.parse(options.body) : {};
   const db = getLocalDb();
@@ -632,6 +635,49 @@ async function submitLogin(event) {
     showInlineError(form, error.message);
   } finally {
     setSubmitLoading(form, false, "Sign in");
+  }
+}
+
+async function requestPasswordReset(event) {
+  event.preventDefault();
+  const form = event.target;
+  setSubmitLoading(form, true, "Requesting code...");
+  try {
+    await api("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email: $("resetEmail").value.trim() })
+    });
+    $("resetPasswordForm").hidden = false;
+    toast("If the account exists, check the backend window for its reset code.");
+  } catch (error) {
+    showInlineError(form, error.message);
+  } finally {
+    setSubmitLoading(form, false, "Request reset code");
+  }
+}
+
+async function submitPasswordReset(event) {
+  event.preventDefault();
+  const form = event.target;
+  setSubmitLoading(form, true, "Saving password...");
+  try {
+    await api("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({
+        email: $("resetEmail").value.trim(),
+        code: $("resetCode").value.trim(),
+        password: $("resetNewPassword").value
+      })
+    });
+    form.reset();
+    $("forgotPasswordForm").reset();
+    form.hidden = true;
+    location.hash = "#login";
+    toast("Password updated. Sign in with your new password.");
+  } catch (error) {
+    showInlineError(form, error.message);
+  } finally {
+    setSubmitLoading(form, false, "Save new password");
   }
 }
 
@@ -1460,6 +1506,8 @@ document.addEventListener("DOMContentLoaded", () => {
   $("menuToggle")?.addEventListener("click", () => $("navbarMenu").classList.toggle("show"));
   $("signupForm")?.addEventListener("submit", submitSignup);
   $("loginForm")?.addEventListener("submit", submitLogin);
+  $("forgotPasswordForm")?.addEventListener("submit", requestPasswordReset);
+  $("resetPasswordForm")?.addEventListener("submit", submitPasswordReset);
   $("bookingForm")?.addEventListener("submit", submitBooking);
   $("dashboardLogout")?.addEventListener("click", logout);
   $("editProfile")?.addEventListener("click", showProfileEditor);
