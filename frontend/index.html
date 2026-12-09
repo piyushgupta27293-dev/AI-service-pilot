@@ -465,10 +465,12 @@
           <form id="resetPasswordForm" hidden>
             <p id="resetCodeNotice">For this local setup, check the backend window for your one-time code.</p>
             <label>One-time code
-              <input id="resetCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit code" autocomplete="one-time-code">
+              <input id="resetCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
+                placeholder="6-digit code" autocomplete="one-time-code">
             </label>
             <label>New password (6+ characters)
-              <input id="resetNewPassword" type="password" minlength="6" required placeholder="Create a new password" autocomplete="new-password">
+              <input id="resetNewPassword" type="password" minlength="6" required placeholder="Create a new password"
+                autocomplete="new-password">
             </label>
             <button type="submit" class="button button-primary full-button">Save new password</button>
             <p><a href="#login">Back to sign in</a></p>
@@ -501,7 +503,7 @@
                 autocomplete="new-password">
               <button type="button" class="toggle-password" data-target="signupPassword"
                 aria-label="Show password">👁</button>
-            </div>
+            </div>o
           </label>
           <label>Confirm password
             <div class="password-field">

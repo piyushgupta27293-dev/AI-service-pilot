@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 620" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCEBFF"/>
+      <stop offset="55%" stop-color="#C8D7FF"/>
+      <stop offset="100%" stop-color="#FFE0CE"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="170" y1="260" x2="430" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1769E0"/>
+      <stop offset="100%" stop-color="#0E2E5C"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="340" y1="320" x2="465" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FBFF"/>
+      <stop offset="100%" stop-color="#DCEBFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="620" fill="url(#bg)"/>
+  <!-- Sunlit architectural window grid in background -->
+  <rect x="44" y="48" width="210" height="280" rx="18" fill="#FFFFFF" fill-opacity="0.38"/>
+  <rect x="64" y="68" width="80" height="110" rx="10" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="156" y="68" width="78" height="110" rx="10" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="64" y="192" width="80" height="116" rx="10" fill="#FFFFFF" fill-opacity="0.45"/>
+  <rect x="156" y="192" width="78" height="116" rx="10" fill="#FFFFFF" fill-opacity="0.45"/>
+  <circle cx="485" cy="115" r="72" fill="#FFFFFF" fill-opacity="0.3"/>
+
+  <!-- Technician body -->
+  <path d="M145 620C145 435 198 345 300 345C402 345 455 435 455 620H145Z" fill="url(#jacket)"/>
+  <!-- Collar & badge -->
+  <path d="M250 348L300 412L350 348" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="#11376D"/>
+  <rect x="210" y="425" width="66" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.92"/>
+  <circle cx="226" cy="441" r="7" fill="#1769E0"/>
+  <rect x="239" y="437" width="28" height="4" rx="2" fill="#101828"/>
+  <rect x="239" y="445" width="20" height="3" rx="1.5" fill="#667085"/>
+
+  <!-- Neck & head -->
+  <rect x="272" y="285" width="56" height="72" rx="22" fill="#D59B6E"/>
+  <circle cx="300" cy="225" r="76" fill="#E0A97E"/>
+  <!-- Hair / cap -->
+  <path d="M222 214C222 158 256 128 302 128C348 128 380 160 380 212C358 190 328 184 298 184C268 184 242 195 222 214Z" fill="#132540"/>
+  <path d="M214 198C248 178 332 172 396 198C392 178 352 162 298 162C246 162 220 178 214 198Z" fill="#1769E0"/>
+  <!-- Friendly face -->
+  <circle cx="275" cy="224" r="6" fill="#15243A"/>
+  <circle cx="325" cy="224" r="6" fill="#15243A"/>
+  <path d="M276 254C288 268 312 268 324 254" stroke="#7A4324" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Tablet in hand -->
+  <g transform="rotate(-8 400 400)">
+    <rect x="330" y="325" width="145" height="180" rx="18" fill="#101828"/>
+    <rect x="340" y="338" width="125" height="154" rx="10" fill="url(#screen)"/>
+    <path d="M358 422C382 405 398 375 432 372" stroke="#1769E0" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round"/>
+    <circle cx="436" cy="372" r="10" fill="#18A058"/>
+    <circle cx="358" cy="422" r="7" fill="#F97316"/>
+    <rect x="355" y="450" width="95" height="10" rx="5" fill="#1769E0" fill-opacity="0.22"/>
+    <rect x="355" y="468" width="68" height="8" rx="4" fill="#667085" fill-opacity="0.35"/>
+  </g>
+  <!-- Left hand holding tablet -->
+  <circle cx="342" cy="462" r="24" fill="#E0A97E"/>
+</svg>
