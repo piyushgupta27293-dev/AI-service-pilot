@@ -15,7 +15,14 @@ async function initDatabase() {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
 
-  const SQL = await initSqlJs();
+  let SQL = null;
+  try {
+    SQL = await initSqlJs({
+      locateFile: (file) => path.join(path.dirname(require.resolve("sql.js")), file)
+    });
+  } catch {
+    SQL = await initSqlJs();
+  }
   if (fs.existsSync(DB_PATH)) {
     const fileBuffer = fs.readFileSync(DB_PATH);
     db = new SQL.Database(fileBuffer);
