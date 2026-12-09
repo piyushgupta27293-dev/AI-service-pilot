@@ -2,9 +2,9 @@ const API = (
   window.SERVICEPILOT_API_URL ||
   (location.protocol === "file:" || !location.hostname
     ? "http://localhost:8080/api"
-    : location.port === "8080"
-      ? "/api"
-      : `${location.protocol}//${location.hostname}:8080/api`)
+    : (location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port && location.port !== "8080"
+      ? `${location.protocol}//${location.hostname}:8080/api`
+      : "/api")
 ).replace(/\/$/, "");
 
 const USER_KEY = "servicepilot_user";

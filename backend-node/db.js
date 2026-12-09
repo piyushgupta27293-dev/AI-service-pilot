@@ -2,7 +2,9 @@ const fs = require("fs");
 const path = require("path");
 const initSqlJs = require("sql.js");
 
-const DATA_DIR = path.resolve(__dirname, "..", "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "servicepilot-data")
+  : path.resolve(__dirname, "..", "data");
 const DB_PATH = path.join(DATA_DIR, "servicepilot.sqlite");
 
 let db = null;

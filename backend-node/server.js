@@ -89,7 +89,7 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-async function start() {
+async function createApp() {
   await initDatabase();
   provisionAdmin();
 
@@ -412,12 +412,20 @@ async function start() {
     res.sendFile(path.join(frontendDir, "index.html"));
   });
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`ServicePilot AI (Node.js + Express + SQLite) running at http://localhost:${PORT}`);
-  });
+  return app;
 }
 
-start().catch((err) => {
-  console.error("Failed to start ServicePilot Node server:", err);
-  process.exit(1);
-});
+if (require.main === module) {
+  createApp()
+    .then((app) => {
+      app.listen(PORT, "0.0.0.0", () => {
+        console.log(`ServicePilot AI (Node.js + Express + SQLite) running at http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error("Failed to start ServicePilot Node server:", err);
+      process.exit(1);
+    });
+}
+
+module.exports = { createApp };
