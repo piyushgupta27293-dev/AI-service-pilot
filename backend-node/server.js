@@ -11,11 +11,30 @@ const PORT = Number(process.env.PORT || 8080);
 const ADMIN_EMAIL = (process.env.SERVICEPILOT_ADMIN_EMAIL || "").trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.SERVICEPILOT_ADMIN_PASSWORD || "";
 const SESSION_SECRET = process.env.SERVICEPILOT_SESSION_SECRET || crypto.randomBytes(32).toString("hex");
-const ALLOWED_ORIGINS = (process.env.SERVICEPILOT_CORS_ALLOWED_ORIGINS ||
-  "http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000,http://localhost:8080")
+const configuredOrigins = (process.env.SERVICEPILOT_CORS_ALLOWED_ORIGINS || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
+
+const vercelOrigins = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+]
+  .filter(Boolean)
+  .map((host) => "https://" + host.replace(/^https?:\/\//i, "").replace(/\/+$/, ""));
+
+const ALLOWED_ORIGINS = [
+  ...new Set([
+    ...configuredOrigins,
+    ...vercelOrigins,
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:5173",
+    "http://localhost:8080"
+  ])
+];
 
 const ALLOWED_TRANSITIONS = {
   PENDING: ["IN_PROGRESS", "CANCELLED"],
@@ -98,6 +117,7 @@ async function createApp() {
   app.use(cors({
     origin(origin, callback) {
       if (!origin || ALLOWED_ORIGINS.includes(origin)) return callback(null, true);
+      console.error("Blocked CORS Origin:", origin);
       callback(new Error("Origin not allowed by CORS"));
     },
     credentials: true
