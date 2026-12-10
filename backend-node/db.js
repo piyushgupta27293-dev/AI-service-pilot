@@ -18,7 +18,8 @@ async function initDatabase() {
   let SQL = null;
   try {
     SQL = await initSqlJs({
-      locateFile: (file) => path.join(path.dirname(require.resolve("sql.js")), file)
+      locateFile: (file) =>
+        path.join(path.dirname(require.resolve("sql.js")), file)
     });
   } catch {
     SQL = await initSqlJs();
