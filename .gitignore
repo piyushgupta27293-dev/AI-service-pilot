@@ -1,5 +1,7 @@
-data/
-backend-java/target/
+node_modules/
 backend-node/node_modules/
 .env
-*.log
+.env.local
+dist/
+build/
+.vercel/

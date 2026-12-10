@@ -1,0 +1,110 @@
+﻿{
+    "nextUserId":  4,
+    "nextBookingId":  4,
+    "users":  [
+                  {
+                      "id":  1,
+                      "name":  "Verify User",
+                      "email":  "verify@servicepilot.test",
+                      "passwordHash":  "KlhG+Ura0E2xT3DF1whOquTH3kEHN3eQn+pnb9+Lpso=",
+                      "phone":  null,
+                      "avatar":  null,
+                      "role":  "USER",
+                      "createdAt":  "2026-12-08T17:51:47.6762221+05:30"
+                  },
+                  {
+                      "id":  2,
+                      "name":  "piyush gupta",
+                      "email":  "piyushgupta22@gmail.com",
+                      "passwordHash":  "hgQmhnV+VR75NWty19O9uJ8XHirs9bqMWD4FLaOMG/o=",
+                      "phone":  null,
+                      "avatar":  null,
+                      "role":  "USER",
+                      "createdAt":  "2026-12-08T18:20:37.6298584+05:30"
+                  },
+                  {
+                      "id":  3,
+                      "name":  "Piyush Gupta",
+                      "email":  "piyushgupta27293@gmail.com",
+                      "passwordHash":  "NTmQnMfNlJZcLE0ZAGoDFFV4NjQ2vF5cnKaP2onLnvE=",
+                      "phone":  null,
+                      "avatar":  null,
+                      "role":  "USER",
+                      "createdAt":  "2026-12-09T11:23:04.6442050+05:30"
+                  }
+              ],
+    "bookings":  [
+                     {
+                         "id":  3,
+                         "userId":  2,
+                         "customerName":  "piyush gupta",
+                         "email":  "piyushgupta22@gmail.com",
+                         "phone":  "9229882133",
+                         "service":  "Home Cleaning",
+                         "date":  "2026-12-08",
+                         "timeSlot":  "03:00 PM - 06:00 PM",
+                         "address":  "55",
+                         "description":  "cleaning room",
+                         "latitude":  null,
+                         "longitude":  null,
+                         "status":  "PENDING",
+                         "providerTrackingActive":  false,
+                         "providerLatitude":  null,
+                         "providerLongitude":  null,
+                         "providerLocationUpdatedAt":  null,
+                         "rating":  null,
+                         "reviewComment":  null,
+                         "createdAt":  "2026-12-08T20:07:09.5408248+05:30",
+                         "completedAt":  null
+                     },
+                     {
+                         "id":  2,
+                         "userId":  2,
+                         "customerName":  "piyush gupta",
+                         "email":  "piyushgupta22@gmail.com",
+                         "phone":  "9229882133",
+                         "service":  "Plumbing",
+                         "date":  "2026-12-08",
+                         "timeSlot":  "09:00 AM - 12:00 PM",
+                         "address":  "55",
+                         "description":  "plumbing",
+                         "latitude":  null,
+                         "longitude":  null,
+                         "status":  "PENDING",
+                         "providerTrackingActive":  false,
+                         "providerLatitude":  null,
+                         "providerLongitude":  null,
+                         "providerLocationUpdatedAt":  null,
+                         "rating":  null,
+                         "reviewComment":  null,
+                         "createdAt":  "2026-12-08T18:21:25.1817353+05:30",
+                         "completedAt":  null
+                     },
+                     {
+                         "id":  1,
+                         "userId":  1,
+                         "customerName":  "Verify User",
+                         "email":  "verify@servicepilot.test",
+                         "phone":  "9876543210",
+                         "service":  "AC Repair",
+                         "date":  "2026-12-10",
+                         "timeSlot":  "09:00 AM - 12:00 PM",
+                         "address":  "Test Street",
+                         "description":  null,
+                         "latitude":  null,
+                         "longitude":  null,
+                         "status":  "PENDING",
+                         "providerTrackingActive":  false,
+                         "providerLatitude":  null,
+                         "providerLongitude":  null,
+                         "providerLocationUpdatedAt":  null,
+                         "rating":  null,
+                         "reviewComment":  null,
+                         "createdAt":  "2026-12-08T17:51:47.7532240+05:30",
+                         "completedAt":  null
+                     }
+                 ],
+    "contacts":  [
+
+                 ]
+}
