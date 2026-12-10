@@ -5,3 +5,14 @@ backend-node/node_modules/
 dist/
 build/
 .vercel/
+
+# Dependencies and generated files
+node_modules/
+**/node_modules/
+target/
+**/target/
+dist/
+build/
+.vercel/
+.env
+.env.local
