@@ -16,3 +16,10 @@ build/
 .vercel/
 .env
 .env.local
+
+# Local database and backups
+data/*.sqlite
+data/*.sqlite-*
+*.backup
+backup-premium-*/
+
